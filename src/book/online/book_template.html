@@ -32,7 +32,7 @@ body{margin:0;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 62%);
 .maphead{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,24px);flex-wrap:wrap;text-align:center;padding-top:4px}
 .maphead svg{height:clamp(90px,17vh,160px);width:auto}
 .maphead h1{margin:0;font-weight:900;font-size:clamp(22px,3.4vw,38px);text-wrap:balance}
-.maphead .ar{font-family:var(--f-ar);font-weight:400;color:var(--indigo);font-size:clamp(28px,4vw,46px);line-height:1.6;display:block}
+.maphead .ar{font-family:var(--f-ar);font-weight:400;color:var(--indigo);font-size:clamp(28px,4vw,46px);line-height:1.6;display:block;padding-bottom:.2em}
 .maphead p{margin:2px 0 0;color:var(--ink-soft);font-size:clamp(14px,1.7vw,18px)}
 .section-t{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(16px,2vw,21px);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:.35em 1.1em}
 .section-t .dot{width:12px;height:12px;border-radius:50%;background:var(--rose)}
@@ -40,7 +40,8 @@ body{margin:0;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 62%);
 .stone{direction:ltr;font:inherit;cursor:pointer;background:var(--paper);border:3px solid var(--line);border-radius:24px;padding:4px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:0;color:var(--ink);transition:transform .15s,border-color .2s;position:relative}
 .stone:hover{transform:translateY(-4px);border-color:var(--rose)}
 .stone .l{font-family:var(--f-ar);font-size:clamp(34px,5.4vh,56px);line-height:1.8;color:var(--indigo)}
-.stone .n{font-size:clamp(12px,1.4vw,15px);font-weight:900;margin-top:-.75em}
+.stone .n{font-size:clamp(12px,1.4vw,15px);font-weight:900;margin-top:0}
+.stone .l{padding-bottom:.06em}
 .stone .num{position:absolute;top:5px;left:9px;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .stone .st{display:flex;gap:1px;height:12px}
 .stone .st svg{width:11px;height:11px}
@@ -53,7 +54,7 @@ body{margin:0;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 62%);
 header{position:relative;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .title{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(15px,1.9vw,20px)}
 .title .ar{font-family:var(--f-ar);font-size:1.6em;color:var(--indigo);font-weight:400;line-height:1.6}
-.mapbtn{font:inherit;font-weight:900;font-size:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:.4em 1em;cursor:pointer}
+.mapbtn{font:inherit;font-weight:900;font-size:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:.4em 1em;cursor:pointer;white-space:nowrap;flex:none}
 .path{display:flex;align-items:center;flex:1;min-width:160px;max-width:480px}
 .path i{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}
 .path b{width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--line);flex:none;transition:.3s}
@@ -308,6 +309,8 @@ h2{margin:0;font-weight:900;font-size:clamp(22px,3.4vw,38px);text-wrap:balance}
 .tb-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:rtl}
 .tb-c{position:relative;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;padding:0 0 6px;box-sizing:border-box;height:clamp(28px,calc((100svh - 300px) / 12 - 4px),54px);display:flex;align-items:center;justify-content:center;font-family:var(--f-ar);font-size:clamp(18px,calc((100svh - 300px) / 24),28px);line-height:1;color:var(--indigo);overflow:visible}
 .tb-grid .hasv::after{font-size:8px;top:1px;right:2px}
+.tb-row .hasv::after{font-size:8px;top:2px;right:3px;opacity:.55}
+.tb-row .tb-c,.tb-row .tb-n{height:52px}.tb-row .tb-c{padding-bottom:12px;font-size:24px}
 .tb-card .btn{margin-top:8px}
 .btn.song{margin-bottom:10px}.btn.song.on{background:var(--gold-l);border-color:var(--gold)}
 .mstep{align-items:center}
@@ -488,6 +491,11 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;al
 .pf-demo.big{font-size:clamp(40px,8vh,80px)}
 .pf-lab{display:flex;gap:clamp(8px,2vw,22px);justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
 .pf-lab span{min-width:6em;text-align:center}
+/* четыре формы буквы: подпись всегда стоит точно под своей карточкой */
+.pf-demo:has(+ .pf-lab),.pf-demo + .pf-lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,22px);width:min(100%,620px)}
+.pf-demo:has(+ .pf-lab){font-size:clamp(34px,min(9vh,11vw),90px)}
+.pf-demo:has(+ .pf-lab) span{min-width:0;padding:0 0 .42em;line-height:1.35}
+.pf-demo + .pf-lab span{min-width:0}
 .pf-pick{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;width:min(100%,1000px);direction:rtl}
 .pf-pick .tile{font-size:clamp(24px,4.5vh,42px);border-radius:14px}
 .pf-show{min-height:clamp(120px,24vh,220px);display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -568,6 +576,9 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;al
 .stones.h4 .stone .l{line-height:1.9;white-space:nowrap}
 .stones.h4 .stone .n{margin-top:-.3em}
 .stones.h4 .stone .l.sm{font-size:clamp(15px,4.2vw,34px)}
+@media (max-width:400px){.stone{padding-inline:1px}.stones.h4 .stone .n{font-size:11px}}
+.cont{max-width:min(100%,560px);text-wrap:balance}
+.cont .arin{font-size:1.15em;line-height:1;color:inherit}
 @media (max-width:760px){.stones{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:560px){#mapA,#mapM{display:none}.letterbox{min-width:0}.big{font-size:clamp(110px,22vh,200px)}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tip{display:none}.hero svg{height:clamp(110px,22vh,200px)}.mnemo{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -688,6 +699,7 @@ body.nw{background:linear-gradient(180deg,#D6ECE6 0%,#F3EEE2 62%)}
       <div><span class="ar">رِحْلَتِي مَعَ الْقُرْآنِ</span><h1>Моё путешествие к чтению Корана</h1><p>Выбери букву, и Зейнеб с Юсуфом начнут урок</p></div>
       <span id="mapM"></span>
     </div>
+    <button class="btn cont" id="toCont" hidden></button>
     <div class="tb-open"><button class="btn soft" id="toTable"></button><button class="btn sage" id="toReview"></button></div>
     <div class="section-t"><span class="dot"></span>Раздел 1. Знакомимся с буквами</div>
     <div class="stones" id="stones"></div>
@@ -833,6 +845,23 @@ let SAVE = {};
 // у каждого языка свои звёздочки
 const SKEY = 'rihlati-stars' + (/\/qt\//.test(location.pathname) ? '-qt' : /\/tr\//.test(location.pathname) ? '-tr' : '-ru');
 try { SAVE = JSON.parse(localStorage.getItem(SKEY)||'{}') || {}; } catch(e) { SAVE = {}; }
+// ---------- «Продолжить»: помним, на каком уроке остановились (отдельно для букв и для намаза) ----------
+const LKEY = SKEY.replace('stars', 'last');
+let LAST = {}; try { LAST = JSON.parse(localStorage.getItem(LKEY)||'{}') || {}; } catch(e) { LAST = {}; }
+const CONT_T = {ru: 'Продолжить', crh: 'Девам эт', tr: 'Devam et'}[document.documentElement.lang] || 'Продолжить';
+function lessonOf(h){
+  let m;
+  if(m = /^l-(\d+)$/.exec(h)){ const l = LET[m[1]-1]; return l && {w: 'k', t: l.ru}; }
+  if(m = /^s-(\d+)$/.exec(h)){ const l = SKL[m[1]-1]; return l && {w: 'k', t: l.t}; }
+  if(m = /^([htm])-(\d+)$/.exec(h)){ const l = SETS[m[1]].lessons[m[2]-1]; return l && {w: 'k', t: l.title}; }
+  if(m = /^p(\d+)-(\d+)$/.exec(h)){ const S = PL.sections[m[1]], l = S && +m[1] !== RVI && S.lessons[m[2]-1]; return l && {w: S.world || 'k', t: l.title}; }
+  return null;
+}
+function remember(h, from){ const o = lessonOf(h) || lessonOf(from || ''); if(!o) return;
+  if(lessonOf(h)) LAST[o.w] = h; else delete LAST[o.w];
+  try { localStorage.setItem(LKEY, JSON.stringify(LAST)); } catch(e){} }
+function drawCont(b, w){ if(!b) return; const h = LAST[w], o = h && lessonOf(h); b.hidden = !o; if(!o) return;
+  b.textContent = `▶\uFE0E ${CONT_T}: ${o.t}`; b.onclick = () => { sfx('magic'); location.hash = h; }; }
 function store(){ try { localStorage.setItem(SKEY, JSON.stringify(SAVE)); } catch(e){} }
 
 // ---------- map ----------
@@ -845,7 +874,7 @@ function drawReset(){
   box.hidden = true; $('#rsGo').textContent = GT.reset;
   $('#rsGo').onclick = () => {
     box.hidden = false; box.innerHTML = `<p class="lead">${GT.resetQ}</p><div class="row"><button class="btn rose" id="rsYes">${GT.yes}</button><button class="btn soft" id="rsNo">${GT.no}</button></div>`;
-    $('#rsYes').onclick = () => { SAVE = {}; store(); sfx('magic'); drawMap(); };
+    $('#rsYes').onclick = () => { SAVE = {}; store(); LAST = {}; try { localStorage.removeItem(LKEY); } catch(e){} sfx('magic'); drawMap(); };
     $('#rsNo').onclick = drawReset;
   };
 }
@@ -926,7 +955,7 @@ function drawOffline(){
     } catch(e){ n.textContent = OFT.err; b.disabled = false; b.textContent = OFT.btn; } };
 }
 function drawMap(){
-  drawReset();
+  drawReset(); drawCont($('#toCont'), 'k');
   $('#toTable').textContent = GT.table.btn; $('#toTable').onclick = () => { sfx('tap'); location.hash = 'table'; };
   if(RVT){ $('#toReview').textContent = RVT.btn; $('#toReview').onclick = () => { sfx('magic'); location.hash = 'review'; }; } else $('#toReview').hidden = true;
   $('#toAbout').textContent = GT.about.btn; $('#toAbout').onclick = () => { sfx('tap'); location.hash = 'about'; };
@@ -1055,6 +1084,7 @@ function go(i){
   nb.textContent = last && NEXTH && NEXTH!=='map' ? (MODE==='L' ? GT.nextLetter : GT.nextLesson) : NEXT_TXT;
   nb.classList.toggle('nextles', last);
   enter(i);
+  { const here = location.hash.slice(1); remember(last && NEXTH ? NEXTH : here, here); }
   if(AC) ambFor();
 }
 $('#prev').onclick = () => go(cur-1);
@@ -1289,10 +1319,10 @@ const NWT = Object.assign({ar: 'خُطُوَاتِي الْأُولَى إِلَ
   map: 'Мои первые шаги к намазу', lead: 'Вера, чистота и намаз — шаг за шагом', cover: '← Обложка'}, GT.nw || {});
 function drawNamaz(){
   $('#namaz').innerHTML = `<div class="maptop"><button class="tocover" id="nwBack">${NWT.cover}</button></div>
-    <div class="maphead"><div><span class="ar">${NWT.ar}</span><h1>${NWT.map}</h1><p>${NWT.lead}</p></div></div>` +
+    <div class="maphead"><div><span class="ar">${NWT.ar}</span><h1>${NWT.map}</h1><p>${NWT.lead}</p></div></div><button class="btn sage cont" id="nwCont" hidden></button>` +
     NWS.map(([S,si]) => `<div class="stones h4">${S.lessons.map((L,li) => { const n = SAVE['p'+si+'-'+li]||0, tot = L.screens.filter(x=>x.star).length;
       return `<button class="stone ${tot&&n>=tot?'done':''}" data-p="${si}-${li+1}" aria-label="${L.title}"><span class="num">${li+1}</span><span class="l ${L.icon.length>3?'sm':''} ${L.icon.includes(' ')?'xs':''}">${/[\u0600-\u06FF]/.test(L.icon)?g(L.icon):L.icon}</span><span class="n">${L.title}</span><span class="st">${n?Array.from({length:tot},(_,k)=>`<span class="${k<n?'on':'off'}">${STAR}</span>`).join(''):''}</span></button>`; }).join('')}</div>`).join('') + (NWS[0][0].art ? `<div class="nw-mapart">${NWS[0][0].art}</div>` : '');
-  $('#nwBack').onclick = () => { location.hash = 'cover'; };
+  $('#nwBack').onclick = () => { location.hash = 'cover'; }; drawCont($('#nwCont'), 'n');
   $$('#namaz .stone').forEach(b => b.onclick = () => { sfx('tap'); location.hash = 'p' + b.dataset.p; });
 }
 (function(){ if(!NWS.length) return;
@@ -1372,7 +1402,7 @@ function route(){
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.lsw a'); if(!a || a.classList.contains('on')) return;
   let h = ''; if(document.body.classList.contains('nwpage')) h = '#nwcover'; else if(document.body.classList.contains('nw')) h = location.hash;
   if(h){ e.preventDefault(); e.stopPropagation(); location.href = a.getAttribute('href').split('#')[0] + h; } }, true);
-addEventListener('hashchange', () => { route(); if(AC) ambFor(); gameMusic(); });
+addEventListener('hashchange', () => { try { if(VA) VA.pause(); } catch(e){} route(); if(AC) ambFor(); gameMusic(); });
 
 // ---------- confetti ----------
 const fx = $('#fx'), fc = fx.getContext('2d'); let parts = [], fxRaf = null;

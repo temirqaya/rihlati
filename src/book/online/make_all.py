@@ -24,14 +24,35 @@ def urlmap(path, prefix, out):
             if not os.path.exists(fp): open(fp, 'wb').write(b)
             USED.setdefault(root, set()).add(name); d[k] = prefix + 'audio/v/' + name
     return _json.dumps(d, ensure_ascii=False)
+SITE = 'https://temirqaya.github.io/rihlati/'
+# что видно, когда ссылку присылают в мессенджере: заголовок, описание, папка языка
+SHARE = {
+  'ru':  ('Моё путешествие к чтению Священного Корана', 'Онлайн-уроки для детей: арабские буквы, огласовки, таджвид и первые суры вместе с Зейнеб и Юсуфом.', ''),
+  'crh': ('Къурангъа ильк адымларым', 'Балалар ичюн онлайн дерслер', 'qt/'),
+  'tr':  ("Kur'an'a İlk Adımlarım", 'Çocuklar için çevrim içi dersler', 'tr/'),
+}
 def app(src, prefix, out, sw_link):
     h=open(src).read()
     h=h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
     h=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>', lambda m: css, h)
     h=h.replace('<meta name="claude:viewport-fit-sides" content="cover">','<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">')
     h='<!doctype html>\n<html lang="ru"><head>'+h+'</html>'
-    head=f"""<meta name="theme-color" content="#E4EEF6">
-<link rel="manifest" href="{prefix}manifest.webmanifest">
+    lang = 'crh' if '/qt/' in out else 'tr' if '/tr/' in out else 'ru'
+    title, desc, folder = SHARE[lang]
+    img = f'{SITE}og-{lang}.jpg'
+    share = f"""<meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}{folder}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+"""
+    # у каждого языка свой манифест: значок на экране телефона открывает тот язык, с которого его добавили
+    head=share + f"""<meta name="theme-color" content="#E4EEF6">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="{prefix}favicon.png">
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">

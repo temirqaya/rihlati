@@ -30,3 +30,6 @@ python3 build_book.py
 python3 make_all.py
 ```
 После сборки поднять версию кэша в `sw.js` (`rihlati-vNN`).
+
+Картинки для ссылок в мессенджерах — `og-ru.jpg`, `og-crh.jpg`, `og-tr.jpg` в корне (заголовок и описание — `SHARE` в `make_all.py`).
+У каждого языка свой `manifest.webmanifest` (корень, `qt/`, `tr/`), они правятся руками.
