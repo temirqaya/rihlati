@@ -378,7 +378,7 @@ GT_JS = r'''Object.assign(GT, {
            'Okunan her harf çocuğa nur, bu uygulama da onunla öğreten ve öğrenen herkes için sadaka-i cariye olsun.'],
     dedT: '', dedN: "Oğlum&nbsp;Yusuf'a —<br>her şey seninle başladı.<br>Buradaki her harf seni düşünerek&nbsp;yazıldı.", thx: "Destek olan ve yardım eden herkese teşekkür ederim — iyiliğiniz her sayfada yaşıyor. Ve Kur'an hocalarıma — bana açtığınız ilk harf ve şimdi başkalarına ulaştırdığım nur&nbsp;için.", dedD: "Allah bu emeği kabul etsin<br>ve hepimiz için sadaka-i&nbsp;câriye&nbsp;eylesin",
     dua: "«Allah'ım, bizden kabul et ve bunu faydalı bir ilim eyle»", credit: "Sure okumaları: «Bolalar uchun Qur'on» (YouTube). Emeği geçenlere teşekkür ederiz!"},
-  ay: {prev: '← Geri', basm: 'Besmele', first: 'İlk ayet', next: 'Sonraki ayet', done: 'Okuduk!', whole: '🔊 Surenin tamamını dinle', num: (n, t) => `Ayet ${n} / ${t}`},
+  ay: {prev: '← Geri', basm: 'Besmele', first: 'İlk ayet', next: 'Sonraki ayet', done: 'Okuduk!', whole: '🔊 Surenin tamamını dinle', kids: '🔊 Çocuklarla dinle', kidsBy: 'Şeyh el-Minşâvî okuyor, çocuklar tekrar ediyor', kidsOff: '🔊 İnternet gerekli — tekrar deneyin', num: (n, t) => `Ayet ${n} / ${t}`},
   g: {go: 'Başla!', again: 'Bir daha', swipe: 'Yılancığı parmağınla ya da oklarla yönlendir',
     snakeH: a => `Yılancık! Bütün ${a} harflerini ye`, trainH: a => `Trencik! ${a} harfi olan vagona dokun`,
     basketH: 'Sepetler! Harf hangi evcikte yaşıyor?', memH: 'Eşini bul! Aynı iki kartı aç',

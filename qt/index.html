@@ -144,7 +144,7 @@ h2{margin:0;font-weight:900;font-size:clamp(22px,3.4vw,38px);text-wrap:balance}
 .mlt.mseq i{font-style:normal;display:inline-block;transition:opacity .25s,transform .25s,color .25s}
 .mlt.mseq i.h{opacity:0;transform:scale(.3)}
 .mlt.mseq i.sing{color:#D9534F;transform:scale(1.3)}
-.btn.ayw{display:block;margin:0 auto 8px;padding:7px 16px;font-size:15px}
+.btn.ayw{display:block;margin:0 auto 8px;padding:7px 16px;font-size:15px}.ayk{display:block;margin:0 auto 2px;padding:7px 16px;font-size:15px}.ayk-by{text-align:center;font-size:12px;opacity:.7;margin:0 auto 10px;padding:0 12px;text-wrap:balance}
 .sayv::before{content:'🔊 ';font-family:system-ui}
 .hasv::after{content:'🔊';position:absolute;top:3px;right:5px;font-size:13px;line-height:1;font-family:system-ui;opacity:.75}
 .navbtn.nextles{background:var(--sage);color:#fff;border-color:var(--sage)}
@@ -1159,7 +1159,7 @@ const GT = {
            'Пусть каждая прочитанная буква станет светом для ребёнка, а это приложение — садака джария для всех, кто учит и учится с ним.'],
     dedT: '', dedN: 'Моему сыночку&nbsp;Юсуфу —<br>с тебя всё и началось.<br>Каждая буква здесь написана с&nbsp;мыслью о&nbsp;тебе.', thx: 'Спасибо всем, кто поддерживал и помогал, — ваша доброта живёт в каждой странице. И моим учителям Корана — за первую букву, которую вы мне открыли, и за свет, который я теперь передаю&nbsp;дальше.', dedD: 'Пусть Аллах примет этот труд<br>и сделает его садака джария для&nbsp;всех&nbsp;нас',
     dua: '«О Аллах, прими от нас и сделай это знанием полезным»', credit: 'Чтение сур: «Bolalar uchun Qur\'on» (YouTube). Благодарим авторов!'},
-  ay: {prev: '← Назад', basm: 'Бисмиллях', first: 'Первый аят', next: 'Следующий аят', done: 'Прочитали!', whole: '🔊 Послушать всю суру', num: (n, t) => `Аят ${n} из ${t}`},
+  ay: {prev: '← Назад', basm: 'Бисмиллях', first: 'Первый аят', next: 'Следующий аят', done: 'Прочитали!', whole: '🔊 Послушать всю суру', kids: '🔊 Слушать с детьми', kidsBy: 'Шейх аль-Минщави читает, дети повторяют за ним', kidsOff: '🔊 Нужен интернет — попробуйте ещё раз', num: (n, t) => `Аят ${n} из ${t}`},
   g: {go: 'Старт!', again: 'Ещё раз', swipe: 'Веди змейку пальцем или стрелками',
     snakeH: a => `Змейка! Съешь все буквы ${a}`, trainH: a => `Паровозик! Нажми на вагончик с буквой ${a}`,
     basketH: 'Корзинки! В какой домик живёт буква?', memH: 'Найди пару! Открой две одинаковые карточки',
@@ -1186,7 +1186,7 @@ Object.assign(GT, {
            'Окъулгъан эр ариф балагъа нур, бу иляве исе онен огреткен ве огренген эр кес ичюн садакъа-и джарие олсун.'],
     dedT: '', dedN: 'Огълучыгъым&nbsp;Юсуфкъа —<br>эр шей сенден башланды.<br>Мындаки эр бир ариф сени тюшюнип&nbsp;язылды.', thx: 'Мени къолтуткъан ве ярдым эткен эр кеске тешеккюр этем — сизинъ эйилигинъиз эр саифеде яшай. Къуран оджаларыма да — манъа ачкъан биринджи арифинъиз ве шимди башкъаларгъа узаткъан нурум&nbsp;ичюн.', dedD: 'Аллах бу эмегимни къабул этсин<br>ве эпимиз ичюн садакъа-и&nbsp;джария&nbsp;этсин',
     dua: '«Аллахым, бизден къабул эт ве буны файдалы бильги эт»', credit: 'Сурелерни окъугъан сеслер: «Bolalar uchun Qur\'on» (YouTube). Муэллифлерине тешеккюр этемиз!'},
-  ay: {prev: '← Кери', basm: 'Бисмиллях', first: 'Биринджи аят', next: 'Сонъраки аят', done: 'Окъудыкъ!', whole: '🔊 Бутюн сурени динъле', num: (n, t) => `Аят ${n} / ${t}`},
+  ay: {prev: '← Кери', basm: 'Бисмиллях', first: 'Биринджи аят', next: 'Сонъраки аят', done: 'Окъудыкъ!', whole: '🔊 Бутюн сурени динъле', kids: '🔊 Балалар иле динъле', kidsBy: 'Шейх эль-Миншави окъуй, балалар текрарлай', kidsOff: '🔊 Интернет керек — бир даа денъе', num: (n, t) => `Аят ${n} / ${t}`},
   g: {go: 'Башла!', again: 'Даа бир кере', swipe: 'Йыланчыкъны пармагъынънен я да окъларнен йонельт',
     snakeH: a => `Йыланчыкъ! Бутюн ${a} арифлерини аша`, trainH: a => `Паровозчыкъ! ${a} арифи олгъан вагончыкъкъа бас`,
     basketH: 'Сепетчик! Ариф къайсы эвчикте яшай?', memH: 'Чифтини тап! Эки айны карточканы ач',
@@ -1836,7 +1836,7 @@ function renderP(s, k, s1, s2, hero, nextT){
     case 'examples': return `<h2>${s.h}</h2><div class="pex">${s.items.map(e=>`<button class="pex-i"><span class="arin q">${e.ar}</span><small>${e.lab}</small></button>`).join('')}</div>${side('a','Эр мисални оджанен бирликте окъу. Карточкагъа бас — о сычрар!')}<button class="btn" id="pexDone${k}">Окъудыкъ!</button>`;
     case 'catch': return `<div class="row"><h2>${s.h}</h2><span class="timer" id="timer"></span><span class="count">Тутулды: <b id="ccount">0</b></span></div>
       <div class="field" id="field"><div class="overlay" id="catchStart"><p class="lead" id="catchLead">${s.lead}</p><button class="btn rose" id="catchGo">Башла!</button></div></div>`;
-    case 'ayahs': return `${(window.SONGS||{})['w' + s.sura] ? `<button class="btn soft song ayw" id="ayW${k}">${GT.ay.whole}</button>` : ''}<div class="mus"><div class="mus-head"><span class="arin">${s.ar}</span></div>
+    case 'ayahs': return `${(window.SONGS||{})['w' + s.sura] ? `<button class="btn soft song ayw" id="ayW${k}">${GT.ay.whole}</button>` : ''}<button class="btn soft song ayk" id="ayK${k}">${GT.ay.kids||'🔊 Слушать с детьми'}</button><div class="ayk-by">${GT.ay.kidsBy||'Шейх аль-Минщави читает, дети повторяют за ним'}</div><div class="mus"><div class="mus-head"><span class="arin">${s.ar}</span></div>
       <div class="mus-body" id="musB${k}">${s.basm ? `<div class="mus-basm ay" data-n="-1">${s.basm}</div>` : ''}<div class="mus-text">${s.ayahs.map((a,j)=>`<span class="ay" data-n="${j}">${a}<span class="aend"><span>${s.nums[j]}</span></span></span>`).join(' ')}</div></div></div>
       <div class="row"><button class="btn soft" id="ayPrev${k}">${GT.ay.prev}</button><span class="count" id="ayN${k}"></span><button class="btn" id="ayNext${k}"></button></div>`;
     case 'achieve': return `<h2>${s.h}</h2><div class="ach" id="ach${k}"></div>${side('a','Эр йылдызчыкъ — сенинъ эмегинъ. Машаллах!')}`;
@@ -2075,7 +2075,12 @@ function enterP(i){
     const playA = src => { if(!src) return; try { if(VA) VA.pause(); VA = new Audio(src); if(!MUTE) VA.play().catch(()=>{}); } catch(e){} };
     const wb = $(`#ayW${k}`); if(wb) wb.onclick = () => { if(VA && !VA.paused && wb.classList.contains('on')){ VA.pause(); wb.classList.remove('on'); return; }
       playA(SG['w' + s.sura]); if(VA && !MUTE){ wb.classList.add('on'); VA.onended = () => wb.classList.remove('on'); } };
-    const sayA = () => { if(voiced){ if(wb) wb.classList.remove('on'); playA(SG['a' + s.sura + '_' + (n+1)]); } };
+    const kb = $(`#ayK${k}`); if(kb) kb.onclick = () => { if(VA && !VA.paused && kb.classList.contains('on')){ VA.pause(); kb.classList.remove('on'); return; }
+      if(wb) wb.classList.remove('on'); if(MUTE) return;
+      try { if(VA) VA.pause(); VA = new Audio('https://archive.org/download/quran-minshawi-child-repeat/' + String(s.sura).padStart(3, '0') + '.mp3'); kb.classList.add('on');
+        VA.onended = () => kb.classList.remove('on'); VA.onerror = () => { kb.classList.remove('on'); kb.textContent = GT.ay.kidsOff || '🔊 Нужен интернет — попробуйте ещё раз'; };
+        VA.play().catch(() => kb.classList.remove('on')); } catch(e){ kb.classList.remove('on'); } };
+    const sayA = () => { if(voiced){ if(wb) wb.classList.remove('on'); if(kb) kb.classList.remove('on'); playA(SG['a' + s.sura + '_' + (n+1)]); } };
     const draw = () => {
       $$(`#musB${k} .ay`).forEach(e => e.classList.toggle('cur', +e.dataset.n === n));
       $(`#ayN${k}`).textContent = n === -1 ? GT.ay.basm : GT.ay.num(n+1, total);

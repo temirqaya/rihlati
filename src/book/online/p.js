@@ -58,7 +58,7 @@ function renderP(s, k, s1, s2, hero, nextT){
     case 'examples': return `<h2>${s.h}</h2><div class="pex">${s.items.map(e=>`<button class="pex-i"><span class="arin q">${e.ar}</span><small>${e.lab}</small></button>`).join('')}</div>${side('a','Прочитай каждый пример вместе с учителем. Нажми на карточку — она подпрыгнет!')}<button class="btn" id="pexDone${k}">Прочитали!</button>`;
     case 'catch': return `<div class="row"><h2>${s.h}</h2><span class="timer" id="timer"></span><span class="count">Поймали: <b id="ccount">0</b></span></div>
       <div class="field" id="field"><div class="overlay" id="catchStart"><p class="lead" id="catchLead">${s.lead}</p><button class="btn rose" id="catchGo">Старт!</button></div></div>`;
-    case 'ayahs': return `${(window.SONGS||{})['w' + s.sura] ? `<button class="btn soft song ayw" id="ayW${k}">${GT.ay.whole}</button>` : ''}<div class="mus"><div class="mus-head"><span class="arin">${s.ar}</span></div>
+    case 'ayahs': return `${(window.SONGS||{})['w' + s.sura] ? `<button class="btn soft song ayw" id="ayW${k}">${GT.ay.whole}</button>` : ''}<button class="btn soft song ayk" id="ayK${k}">${GT.ay.kids||'🔊 Слушать с детьми'}</button><div class="ayk-by">${GT.ay.kidsBy||'Шейх аль-Минщави читает, дети повторяют за ним'}</div><div class="mus"><div class="mus-head"><span class="arin">${s.ar}</span></div>
       <div class="mus-body" id="musB${k}">${s.basm ? `<div class="mus-basm ay" data-n="-1">${s.basm}</div>` : ''}<div class="mus-text">${s.ayahs.map((a,j)=>`<span class="ay" data-n="${j}">${a}<span class="aend"><span>${s.nums[j]}</span></span></span>`).join(' ')}</div></div></div>
       <div class="row"><button class="btn soft" id="ayPrev${k}">${GT.ay.prev}</button><span class="count" id="ayN${k}"></span><button class="btn" id="ayNext${k}"></button></div>`;
     case 'achieve': return `<h2>${s.h}</h2><div class="ach" id="ach${k}"></div>${side('a','Каждая звёздочка — это твой труд. Машаллах!')}`;
@@ -297,7 +297,12 @@ function enterP(i){
     const playA = src => { if(!src) return; try { if(VA) VA.pause(); VA = new Audio(src); if(!MUTE) VA.play().catch(()=>{}); } catch(e){} };
     const wb = $(`#ayW${k}`); if(wb) wb.onclick = () => { if(VA && !VA.paused && wb.classList.contains('on')){ VA.pause(); wb.classList.remove('on'); return; }
       playA(SG['w' + s.sura]); if(VA && !MUTE){ wb.classList.add('on'); VA.onended = () => wb.classList.remove('on'); } };
-    const sayA = () => { if(voiced){ if(wb) wb.classList.remove('on'); playA(SG['a' + s.sura + '_' + (n+1)]); } };
+    const kb = $(`#ayK${k}`); if(kb) kb.onclick = () => { if(VA && !VA.paused && kb.classList.contains('on')){ VA.pause(); kb.classList.remove('on'); return; }
+      if(wb) wb.classList.remove('on'); if(MUTE) return;
+      try { if(VA) VA.pause(); VA = new Audio('https://archive.org/download/quran-minshawi-child-repeat/' + String(s.sura).padStart(3, '0') + '.mp3'); kb.classList.add('on');
+        VA.onended = () => kb.classList.remove('on'); VA.onerror = () => { kb.classList.remove('on'); kb.textContent = GT.ay.kidsOff || '🔊 Нужен интернет — попробуйте ещё раз'; };
+        VA.play().catch(() => kb.classList.remove('on')); } catch(e){ kb.classList.remove('on'); } };
+    const sayA = () => { if(voiced){ if(wb) wb.classList.remove('on'); if(kb) kb.classList.remove('on'); playA(SG['a' + s.sura + '_' + (n+1)]); } };
     const draw = () => {
       $$(`#musB${k} .ay`).forEach(e => e.classList.toggle('cur', +e.dataset.n === n));
       $(`#ayN${k}`).textContent = n === -1 ? GT.ay.basm : GT.ay.num(n+1, total);
